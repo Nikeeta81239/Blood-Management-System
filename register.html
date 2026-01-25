@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - LifeStream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary: #e53935;
+            --primary-light: #ff6b6b;
+            --primary-dark: #c62828;
+            --secondary: #2d3436;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --dark-gray: #495057;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--secondary);
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .auth-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 800px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Left Side - Branding */
+        .auth-branding {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 60px;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .branding-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .branding-content h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .branding-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .features-list i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        .branding-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M30,50 C30,40 40,30 50,30 C60,30 70,40 70,50 C70,60 60,70 50,70 C40,70 30,60 30,50 Z' fill='white'/%3E%3C/svg%3E");
+        }
+
+        /* Right Side - Forms */
+        .auth-forms {
+            background: var(--white);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .auth-header p {
+            color: var(--dark-gray);
+            font-size: 16px;
+        }
+
+        /* Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 2px;
+            background: var(--light-gray);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            margin-bottom: 40px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            color: var(--dark-gray);
+            cursor: pointer;
+            border-radius: calc(var(--radius-sm) - 2px);
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .auth-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Forms */
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-group input {
+            margin-top: 4px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: var(--dark-gray);
+            line-height: 1.5;
+        }
+
+        .checkbox-group a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 16px 32px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+
+        /* Role Selection */
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .role-card {
+            background: var(--light);
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .role-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary);
+            background: rgba(229, 57, 53, 0.05);
+        }
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(229, 57, 53, 0.1), rgba(0, 184, 148, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .role-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            font-size: 12px;
+            color: var(--dark-gray);
+            line-height: 1.4;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 32px 0;
+            color: var(--dark-gray);
+        }
+
+        .divider:before,
+        .divider:after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--light-gray);
+        }
+
+        .divider span {
+            padding: 0 16px;
+            font-size: 14px;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .social-btn {
+            padding: 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-light);
+            background: var(--light);
+        }
+
+        .social-btn.google i {
+            color: #DB4437;
+        }
+
+        .social-btn.facebook i {
+            color: #4267B2;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+            
+            .auth-branding {
+                display: none;
+            }
+            
+            .back-btn {
+                top: 20px;
+                left: 20px;
+                color: var(--primary);
+                background: var(--light);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .auth-forms {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-selection {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Password Strength */
+        .password-strength {
+            height: 4px;
+            background: var(--light-gray);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #ff4757; }
+        .strength-medium { background: #ffa502; }
+        .strength-strong { background: #2ed573; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Left Side - Branding -->
+            <div class="auth-branding">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div class="branding-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="logo-text">LifeStream</div>
+                    </div>
+                    <h1>Join Our Life-Saving Community</h1>
+                    <p>Register today to become a part of our network of heroes. Every registration brings hope to someone in need.</p>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Connect with hospitals & blood banks</li>
+                        <li><i class="fas fa-check-circle"></i> Get emergency alerts in your area</li>
+                        <li><i class="fas fa-check-circle"></i> Track your donation history</li>
+                        <li><i class="fas fa-check-circle"></i> Earn recognition & rewards</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 support & guidance</li>
+                    </ul>
+                </div>
+                <div class="branding-bg"></div>
+            </div>
+
+            <!-- Right Side - Forms -->
+            <div class="auth-forms">
+                <div class="auth-header">
+                    <h2>Create Your Account</h2>
+                    <p>Choose your role and join our life-saving community</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchTab('donor')">Donor</button>
+                    <button class="auth-tab" onclick="switchTab('hospital')">Hospital</button>
+                    <button class="auth-tab" onclick="switchTab('recipient')">Recipient</button>
+                </div>
+
+                <!-- Donor Registration Form -->
+                <form class="auth-form active" id="donorForm">
+                    <div class="role-selection">
+                        <div class="role-card" onclick="selectDonorType('regular')">
+                            <div class="role-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4>Regular Donor</h4>
+                            <p>Join as individual donor</p>
+                        </div>
+                        <div class="role-card" onclick="selectDonorType('corporate')">
+                            <div class="role-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h4>Corporate Partner</h4>
+                            <p>Company blood drives</p>
+                        </div>
+                        <div class="role-card" onclick="selectDonorType('student')">
+                            <div class="role-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4>Student</h4>
+                            <p>Campus donation programs</p>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="donorType" value="regular">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bloodGroup">Blood Group *</label>
+                            <select id="bloodGroup" class="form-control" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" class="form-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" class="form-control" placeholder="Street address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode *</label>
+                            <input type="text" id="pincode" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" class="form-control" oninput="checkPasswordStrength(this.value)" required>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">
+                            I consent to share my information with verified hospitals and blood banks for emergency situations *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="donorSubmitBtn">
+                        <i class="fas fa-user-plus"></i> Register as Donor
+                    </button>
+
+                    <div class="divider">
+                        <span>Or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="social-btn facebook" onclick="socialLogin('facebook')">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Hospital Registration Form -->
+                <form class="auth-form" id="hospitalForm">
+                    <div class="role-selection">
+                        <div class="role-card" onclick="selectHospitalType('hospital')">
+                            <div class="role-icon">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <h4>Hospital</h4>
+                            <p>Medical facility</p>
+                        </div>
+                        <div class="role-card" onclick="selectHospitalType('bloodbank')">
+                            <div class="role-icon">
+                                <i class="fas fa-prescription-bottle"></i>
+                            </div>
+                            <h4>Blood Bank</h4>
+                            <p>Blood storage facility</p>
+                        </div>
+                        <div class="role-card" onclick="selectHospitalType('clinic')">
+                            <div class="role-icon">
+                                <i class="fas fa-clinic-medical"></i>
+                            </div>
+                            <h4>Clinic</h4>
+                            <p>Medical clinic</p>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="hospitalType" value="hospital">
+
+                    <div class="form-group">
+                        <label for="hospitalName">Institution Name *</label>
+                        <input type="text" id="hospitalName" class="form-control" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="licenseNumber">License Number *</label>
+                            <input type="text" id="licenseNumber" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="institutionType">Institution Type *</label>
+                            <select id="institutionType" class="form-control" required>
+                                <option value="">Select Type</option>
+                                <option value="government">Government</option>
+                                <option value="private">Private</option>
+                                <option value="trust">Trust</option>
+                                <option value="ngo">NGO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person *</label>
+                            <input type="text" id="contactPerson" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="designation">Designation *</label>
+                            <input type="text" id="designation" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hospitalEmail">Email Address *</label>
+                            <input type="email" id="hospitalEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hospitalPhone">Phone Number *</label>
+                            <input type="tel" id="hospitalPhone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospitalAddress">Full Address *</label>
+                        <input type="text" id="hospitalAddress" class="form-control" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hospitalCity">City *</label>
+                            <input type="text" id="hospitalCity" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hospitalState">State *</label>
+                            <input type="text" id="hospitalState" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="storageCapacity">Storage Capacity (units)</label>
+                            <input type="number" id="storageCapacity" class="form-control" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="bedCount">Bed Count (for hospitals)</label>
+                            <input type="number" id="bedCount" class="form-control" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hospitalPassword">Password *</label>
+                            <input type="password" id="hospitalPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hospitalConfirmPassword">Confirm Password *</label>
+                            <input type="password" id="hospitalConfirmPassword" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hospitalTerms" required>
+                        <label for="hospitalTerms">
+                            I agree to the <a href="#">Healthcare Provider Agreement</a> *
+                        </label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="verificationConsent" required>
+                        <label for="verificationConsent">
+                            I consent to verification of license and credentials *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="hospitalSubmitBtn">
+                        <i class="fas fa-hospital"></i> Register Institution
+                    </button>
+                </form>
+
+                <!-- Login Form (for existing users) -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginRole">Login As</label>
+                        <select id="loginRole" class="form-control" required>
+                            <option value="donor">Blood Donor</option>
+                            <option value="hospital">Hospital</option>
+                            <option value="bloodbank">Blood Bank</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" onclick="showForgotPassword()" style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                            Forgot your password?
+                        </a>
+                    </div>
+
+                    <div class="divider">
+                        <span>Or sign in with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="social-btn google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="social-btn facebook" onclick="socialLogin('facebook')">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected form
+            document.getElementById(tabName === 'recipient' ? 'donorForm' : tabName + 'Form').classList.add('active');
+            
+            // Activate selected tab
+            event.target.classList.add('active');
+            
+            // Update form for recipient
+            if (tabName === 'recipient') {
+                document.querySelector('#donorForm .btn-primary').innerHTML = 
+                    '<i class="fas fa-user-plus"></i> Register as Recipient';
+            }
+        }
+
+        // Donor type selection
+        function selectDonorType(type) {
+            document.querySelectorAll('#donorForm .role-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.role-card').classList.add('selected');
+            document.getElementById('donorType').value = type;
+        }
+
+        // Hospital type selection
+        function selectHospitalType(type) {
+            document.querySelectorAll('#hospitalForm .role-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.role-card').classList.add('selected');
+            document.getElementById('hospitalType').value = type;
+        }
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+            
+            let width = strength * 25;
+            let className = 'strength-weak';
+            
+            if (strength >= 3) className = 'strength-medium';
+            if (strength >= 4) className = 'strength-strong';
+            
+            strengthBar.style.width = width + '%';
+            strengthBar.className = `strength-bar ${className}`;
+        }
+
+        // Donor form submission
+        document.getElementById('donorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('donorSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Validate passwords match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Age validation
+            const dob = new Date(document.getElementById('dob').value);
+            const today = new Date();
+            const age = today.getFullYear() - dob.getFullYear();
+            
+            if (age < 18) {
+                showNotification('You must be at least 18 years old to register.', 'error');
+                return;
+            }
+            
+            // Show loading
+            submitBtn.innerHTML = '<div class="loading"></div> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Show success
+            showNotification('Registration successful! Welcome to LifeStream.', 'success');
+            
+            // Reset form and switch to login
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            // In a real app, you would redirect or show success message
+            setTimeout(() => {
+                switchTab('donor');
+                // Reset form
+                this.reset();
+                document.getElementById('strengthBar').style.width = '0%';
+            }, 1500);
+        });
+
+        // Hospital form submission
+        document.getElementById('hospitalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('hospitalSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Validate passwords
+            const password = document.getElementById('hospitalPassword').value;
+            const confirmPassword = document.getElementById('hospitalConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Show loading
+            submitBtn.innerHTML = '<div class="loading"></div> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Show success
+            const hospitalName = document.getElementById('hospitalName').value;
+            showNotification(`${hospitalName} registered successfully! Our team will contact you for verification.`, 'success');
+            
+            // Reset
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            setTimeout(() => {
+                this.reset();
+            }, 2000);
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<div class="loading"></div> Signing in...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // Redirect based on role
+            const role = document.getElementById('loginRole').value;
+            let redirectUrl = 'index.html';
+            
+            if (role === 'admin') {
+                redirectUrl = 'admin.html';
+            } else if (role === 'hospital' || role === 'bloodbank') {
+                redirectUrl = 'blood-bank.html';
+            }
+            
+            showNotification('Login successful! Redirecting...', 'success');
+            
+            setTimeout(() => {
+                window.location.href = redirectUrl;
+            }, 1000);
+        });
+
+        // Social login
+        function socialLogin(provider) {
+            showNotification(`Connecting to ${provider}... (Demo mode)`, 'info');
+        }
+
+        // Forgot password
+        function showForgotPassword() {
+            const email = prompt('Enter your email address to reset password:');
+            if (email) {
+                showNotification(`Password reset link sent to ${email}`, 'success');
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            const icons = {
+                success: 'check-circle',
+                error: 'exclamation-circle',
+                info: 'info-circle',
+                warning: 'exclamation-triangle'
+            };
+            
+            const colors = {
+                success: '#00b894',
+                error: '#ff4757',
+                info: '#2d3436',
+                warning: '#ffa502'
+            };
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-${icons[type]}" style="color: ${colors[type]}; font-size: 20px;"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; padding: 4px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: white;
+                color: ${colors[type]};
+                padding: 16px 24px;
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                box-shadow: var(--shadow-lg);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease-out;
+                max-width: 400px;
+                border-left: 4px solid ${colors[type]};
+                font-weight: 500;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Add animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set max date for DOB (must be 18+)
+            const today = new Date();
+            const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            document.getElementById('dob').max = maxDate.toISOString().split('T')[0];
+            
+            // Set min date for DOB (reasonable age)
+            const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
+            document.getElementById('dob').min = minDate.toISOString().split('T')[0];
+            
+            // Pre-select first role cards
+            document.querySelectorAll('.role-card')[0].classList.add('selected');
+            document.querySelectorAll('#hospitalForm .role-card')[0].classList.add('selected');
+        });
+        fetch("http://127.0.0.1:5000/register", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({
+    name: firstName.value + " " + lastName.value,
+    email: email.value,
+    password: password.value,
+    role: "donor"
+  })
+})
+.then(res => res.json())
+.then(data => alert(data.message));
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Inventory - LifeStream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary: #e53935;
+            --primary-light: #ff6b6b;
+            --primary-dark: #c62828;
+            --secondary: #2d3436;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --dark-gray: #495057;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--secondary);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Header */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 18px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 100px 0 40px;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--dark-gray);
+            max-width: 600px;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(229, 57, 53, 0.1), rgba(0, 184, 148, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .stat-content h3 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-content p {
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+
+        /* Blood Inventory Grid */
+        .inventory-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            color: var(--secondary);
+        }
+
+        .blood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .blood-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blood-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .blood-card.critical {
+            border-color: #ff4757;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.05), rgba(255, 71, 87, 0.1));
+        }
+
+        .blood-card.low {
+            border-color: #ffa502;
+            background: linear-gradient(135deg, rgba(255, 165, 2, 0.05), rgba(255, 165, 2, 0.1));
+        }
+
+        .blood-card.healthy {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0, 184, 148, 0.05), rgba(0, 184, 148, 0.1));
+        }
+
+        .blood-group {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .blood-units {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .blood-status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-healthy {
+            background: rgba(0, 184, 148, 0.1);
+            color: var(--accent);
+        }
+
+        .status-low {
+            background: rgba(255, 165, 2, 0.1);
+            color: #ffa502;
+        }
+
+        .status-critical {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
+
+        .blood-usage {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--dark-gray);
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--light-gray);
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .fill-healthy { background: var(--accent); }
+        .fill-low { background: #ffa502; }
+        .fill-critical { background: #ff4757; }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-header h3 {
+            font-size: 20px;
+            color: var(--secondary);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            color: var(--secondary);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Inventory Table */
+        .inventory-table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .inventory-table th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .inventory-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .inventory-table tr:hover {
+            background: rgba(229, 57, 53, 0.05);
+        }
+
+        .stock-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .stock-healthy { background: var(--accent); }
+        .stock-low { background: #ffa502; }
+        .stock-critical { background: #ff4757; }
+
+        /* Alerts Panel */
+        .alerts-panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .alerts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .alert-item:hover {
+            background: var(--light);
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .alert-critical .alert-icon {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
+
+        .alert-warning .alert-icon {
+            background: rgba(255, 165, 2, 0.1);
+            color: #ffa502;
+        }
+
+        .alert-info .alert-icon {
+            background: rgba(0, 184, 148, 0.1);
+            color: var(--accent);
+        }
+
+        .alert-content h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 13px;
+            color: var(--dark-gray);
+        }
+
+        .alert-time {
+            font-size: 12px;
+            color: var(--dark-gray);
+            margin-left: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .blood-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blood-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(229, 57, 53, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <span class="logo-text">LifeStream</span>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="donor-management.html" class="nav-link">Donors</a>
+                    <a href="blood-inventory.html" class="nav-link active">Inventory</a>
+                    <a href="blood-request.html" class="nav-link">Request</a>
+                    <a href="blood-bank.html" class="nav-link">Blood Banks</a>
+                </nav>
+                <div>
+                    <a href="blood-request.html" class="btn btn-primary">Emergency Request</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Blood Inventory Management</h1>
+            <p>Real-time tracking of blood stock levels across all blood banks and hospitals in our network.</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats -->
+    <section class="container">
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalUnits">2,847</h3>
+                    <p>Total Blood Units</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="availableUnits">1,924</h3>
+                    <p>Available for Use</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="criticalTypes">3</h3>
+                    <p>Critical Blood Types</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="nearExpiry">42</h3>
+                    <p>Units Near Expiry</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="container">
+        <div class="filter-controls">
+            <div class="filter-group">
+                <label for="regionFilter"><i class="fas fa-map-marker-alt"></i> Region:</label>
+                <select id="regionFilter" class="filter-select">
+                    <option value="all">All Regions</option>
+                    <option value="north">North India</option>
+                    <option value="south">South India</option>
+                    <option value="east">East India</option>
+                    <option value="west">West India</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="statusFilter"><i class="fas fa-filter"></i> Status:</label>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Status</option>
+                    <option value="critical">Critical Only</option>
+                    <option value="low">Low Stock</option>
+                    <option value="healthy">Healthy Stock</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="typeFilter"><i class="fas fa-tint"></i> Blood Type:</label>
+                <select id="typeFilter" class="filter-select">
+                    <option value="all">All Types</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+            <div style="margin-left: auto;">
+                <button class="btn btn-secondary" onclick="refreshInventory()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blood Inventory Grid -->
+    <section class="container">
+        <div class="inventory-section">
+            <div class="section-header">
+                <h2><i class="fas fa-boxes"></i> Current Blood Stock</h2>
+                <div style="display: flex; gap: 15px;">
+                    <button class="btn btn-secondary" onclick="exportInventory()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                    <button class="btn btn-primary" onclick="showReplenishModal()">
+                        <i class="fas fa-plus"></i> Add Stock
+                    </button>
+                </div>
+            </div>
+            
+            <div class="blood-grid" id="bloodGrid">
+                <!-- Blood cards will be populated by JavaScript -->
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                <div>
+                    <h3 style="margin-bottom: 20px; color: var(--secondary);">Stock Level Indicators</h3>
+                    <div style="display: flex; gap: 20px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="stock-indicator stock-healthy"></div>
+                            <span style="font-size: 14px;">Healthy (> 20 units)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="stock-indicator stock-low"></div>
+                            <span style="font-size: 14px;">Low (5-20 units)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="stock-indicator stock-critical"></div>
+                            <span style="font-size: 14px;">Critical (< 5 units)</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font-size: 14px; color: var(--dark-gray);">Last Updated: <span id="lastUpdated">Just now</span></p>
+                    <p style="font-size: 12px; color: var(--dark-gray);">Updates every 15 minutes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="container">
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Stock Distribution by Type</h3>
+                    <select class="filter-select" style="font-size: 12px;">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last Quarter</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <!-- Chart will be created with JavaScript -->
+                    <div id="distributionChart" style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--dark-gray);">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-pie" style="font-size: 48px; margin-bottom: 20px; color: var(--primary);"></i>
+                            <p>Interactive chart showing blood type distribution</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Usage Trends</h3>
+                    <select class="filter-select" style="font-size: 12px;">
+                        <option>Weekly</option>
+                        <option>Monthly</option>
+                        <option>Quarterly</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <!-- Chart will be created with JavaScript -->
+                    <div id="usageChart" style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--dark-gray);">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 20px; color: var(--accent);"></i>
+                            <p>Interactive chart showing usage trends</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Table -->
+    <section class="container">
+        <div class="inventory-section">
+            <div class="section-header">
+                <h2><i class="fas fa-table"></i> Detailed Inventory</h2>
+                <input type="text" placeholder="Search inventory..." style="padding: 10px 15px; border: 2px solid var(--light-gray); border-radius: var(--radius-sm); min-width: 300px;" oninput="searchInventory(this.value)">
+            </div>
+            
+            <div class="inventory-table-container">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Blood Type</th>
+                            <th>Current Stock</th>
+                            <th>Daily Usage</th>
+                            <th>Reserved</th>
+                            <th>Available</th>
+                            <th>Status</th>
+                            <th>Last Replenished</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" onclick="loadMoreInventory()">
+                    <i class="fas fa-arrow-down"></i> Load More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts Panel -->
+    <section class="container">
+        <div class="alerts-panel">
+            <div class="alerts-header">
+                <h2><i class="fas fa-bell"></i> Stock Alerts</h2>
+                <button class="btn btn-secondary" onclick="markAllAsRead()">
+                    <i class="fas fa-check-double"></i> Mark All as Read
+                </button>
+            </div>
+            
+            <div id="alertsList">
+                <!-- Alerts will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <div class="logo-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <span class="logo-text">LifeStream</span>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7);">Real-time blood inventory management across our network of hospitals and blood banks.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="donor-management.html">Find Donors</a></li>
+                        <li><a href="blood-inventory.html">Blood Inventory</a></li>
+                        <li><a href="blood-request.html">Request Blood</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 1800-123-INVENTORY</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> inventory@lifestream.org</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> 24/7 Monitoring</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LifeStream Blood Management System. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 12px;">Inventory data is updated in real-time from connected facilities.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Replenish Modal -->
+    <div id="replenishModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: var(--white); border-radius: var(--radius); padding: 40px; width: 90%; max-width: 500px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="color: var(--secondary);">Add Blood Stock</h3>
+                <button onclick="closeReplenishModal()" style="background: none; border: none; font-size: 24px; color: var(--dark-gray); cursor: pointer;">&times;</button>
+            </div>
+            <div style="display: grid; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Blood Type</label>
+                    <select class="form-control" id="addBloodType" style="width: 100%; padding: 12px;">
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Quantity (units)</label>
+                    <input type="number" id="addQuantity" class="form-control" min="1" max="100" value="1" style="width: 100%; padding: 12px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Source</label>
+                    <select class="form-control" id="addSource" style="width: 100%; padding: 12px;">
+                        <option value="donation">Blood Donation</option>
+                        <option value="transfer">Inter-bank Transfer</option>
+                        <option value="purchase">Purchase</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Expiry Date</label>
+                    <input type="date" id="addExpiry" class="form-control" style="width: 100%; padding: 12px;">
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-primary" onclick="submitReplenishment()" style="flex: 1;">
+                    <i class="fas fa-check"></i> Add Stock
+                </button>
+                <button class="btn btn-secondary" onclick="closeReplenishModal()" style="flex: 1;">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Blood inventory data
+        const bloodInventory = [
+            { type: 'A+', units: 42, usage: 8, reserved: 5, status: 'healthy' },
+            { type: 'A-', units: 18, usage: 3, reserved: 2, status: 'healthy' },
+            { type: 'B+', units: 35, usage: 6, reserved: 4, status: 'healthy' },
+            { type: 'B-', units: 6, usage: 2, reserved: 1, status: 'critical' },
+            { type: 'AB+', units: 25, usage: 4, reserved: 3, status: 'healthy' },
+            { type: 'AB-', units: 4, usage: 1, reserved: 1, status: 'critical' },
+            { type: 'O+', units: 58, usage: 12, reserved: 8, status: 'healthy' },
+            { type: 'O-', units: 9, usage: 3, reserved: 2, status: 'low' }
+        ];
+
+        const alerts = [
+            { id: 1, type: 'critical', message: 'B- blood type is critically low (4 units remaining)', time: '10 minutes ago' },
+            { id: 2, type: 'critical', message: 'AB- blood type is critically low (3 units remaining)', time: '25 minutes ago' },
+            { id: 3, type: 'warning', message: 'O- blood type is running low (7 units remaining)', time: '1 hour ago' },
+            { id: 4, type: 'info', message: 'A+ stock replenished (+20 units)', time: '2 hours ago' },
+            { id: 5, type: 'info', message: 'Daily usage report generated', time: '3 hours ago' }
+        ];
+
+        // Initialize inventory
+        function initInventory() {
+            renderBloodCards();
+            renderInventoryTable();
+            renderAlerts();
+            updateStats();
+        }
+
+        // Render blood cards
+        function renderBloodCards() {
+            const grid = document.getElementById('bloodGrid');
+            grid.innerHTML = '';
+            
+            bloodInventory.forEach(item => {
+                const available = item.units - item.reserved;
+                const percentage = Math.min((item.units / 50) * 100, 100);
+                let cardClass = 'blood-card';
+                let statusClass = 'status-healthy';
+                let fillClass = 'fill-healthy';
+                
+                if (item.status === 'critical') {
+                    cardClass += ' critical';
+                    statusClass = 'status-critical';
+                    fillClass = 'fill-critical';
+                } else if (item.status === 'low') {
+                    cardClass += ' low';
+                    statusClass = 'status-low';
+                    fillClass = 'fill-low';
+                } else {
+                    cardClass += ' healthy';
+                }
+                
+                const card = document.createElement('div');
+                card.className = cardClass;
+                
+                card.innerHTML = `
+                    <div class="blood-group">${item.type}</div>
+                    <div class="blood-units">${item.units}</div>
+                    <div class="blood-status ${statusClass}">
+                        ${item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill ${fillClass}" style="width: ${percentage}%"></div>
+                    </div>
+                    <div class="blood-usage">
+                        <span>Available: ${available}</span>
+                        <span>Usage: ${item.usage}/day</span>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Render inventory table
+        function renderInventoryTable() {
+            const table = document.getElementById('inventoryTable');
+            table.innerHTML = '';
+            
+            bloodInventory.forEach(item => {
+                const available = item.units - item.reserved;
+                let stockIndicator = 'stock-healthy';
+                
+                if (item.status === 'critical') {
+                    stockIndicator = 'stock-critical';
+                } else if (item.status === 'low') {
+                    stockIndicator = 'stock-low';
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.type}</strong></td>
+                    <td>${item.units} units</td>
+                    <td>${item.usage} units/day</td>
+                    <td>${item.reserved} units</td>
+                    <td><strong>${available}</strong> units</td>
+                    <td>
+                        <div class="stock-indicator ${stockIndicator}"></div>
+                        ${item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+                    </td>
+                    <td>Today, 10:30 AM</td>
+                    <td>
+                        <button onclick="requestTransfer('${item.type}')" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 14px;">
+                            <i class="fas fa-exchange-alt"></i> Transfer
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        // Render alerts
+        function renderAlerts() {
+            const alertsList = document.getElementById('alertsList');
+            alertsList.innerHTML = '';
+            
+            alerts.forEach(alert => {
+                const alertItem = document.createElement('div');
+                alertItem.className = `alert-item alert-${alert.type}`;
+                
+                let icon = 'info-circle';
+                if (alert.type === 'critical') icon = 'exclamation-circle';
+                if (alert.type === 'warning') icon = 'exclamation-triangle';
+                
+                alertItem.innerHTML = `
+                    <div class="alert-icon">
+                        <i class="fas fa-${icon}"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h4>${alert.message}</h4>
+                        <p>Blood Inventory Alert</p>
+                    </div>
+                    <div class="alert-time">${alert.time}</div>
+                `;
+                
+                alertsList.appendChild(alertItem);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalUnits = bloodInventory.reduce((sum, item) => sum + item.units, 0);
+            const availableUnits = bloodInventory.reduce((sum, item) => sum + (item.units - item.reserved), 0);
+            const criticalTypes = bloodInventory.filter(item => item.status === 'critical').length;
+            const nearExpiry = 42; // This would come from actual data
+            
+            document.getElementById('totalUnits').textContent = totalUnits;
+            document.getElementById('availableUnits').textContent = availableUnits;
+            document.getElementById('criticalTypes').textContent = criticalTypes;
+            document.getElementById('nearExpiry').textContent = nearExpiry;
+            
+            // Update last updated time
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        // Search inventory
+        function searchInventory(query) {
+            // In a real app, this would filter the inventory
+            console.log('Searching for:', query);
+        }
+
+        // Load more inventory
+        function loadMoreInventory() {
+            // In a real app, this would load more data
+            alert('Loading more inventory data...');
+        }
+
+        // Export inventory report
+        function exportInventory() {
+            const button = event.target.closest('button');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<div class="loading"></div> Exporting...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                alert('Inventory report exported successfully!');
+            }, 1500);
+        }
+
+        // Refresh inventory
+        function refreshInventory() {
+            const button = event.target.closest('button');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<div class="loading"></div> Refreshing...';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                updateStats();
+                showNotification('Inventory data refreshed', 'success');
+            }, 1000);
+        }
+
+        // Show replenish modal
+        function showReplenishModal() {
+            document.getElementById('replenishModal').style.display = 'flex';
+            
+            // Set default expiry date to 42 days from now
+            const expiryDate = new Date();
+            expiryDate.setDate(expiryDate.getDate() + 42);
+            document.getElementById('addExpiry').value = expiryDate.toISOString().split('T')[0];
+        }
+
+        // Close replenish modal
+        function closeReplenishModal() {
+            document.getElementById('replenishModal').style.display = 'none';
+        }
+
+        // Submit replenishment
+        function submitReplenishment() {
+            const bloodType = document.getElementById('addBloodType').value;
+            const quantity = parseInt(document.getElementById('addQuantity').value);
+            const source = document.getElementById('addSource').value;
+            const expiry = document.getElementById('addExpiry').value;
+            
+            if (!quantity || quantity < 1) {
+                alert('Please enter a valid quantity');
+                return;
+            }
+            
+            // In a real app, this would send to server
+            console.log('Adding stock:', { bloodType, quantity, source, expiry });
+            
+            showNotification(`${quantity} units of ${bloodType} added to inventory`, 'success');
+            closeReplenishModal();
+            
+            // Update local data
+            const item = bloodInventory.find(i => i.type === bloodType);
+            if (item) {
+                item.units += quantity;
+                // Update status if needed
+                if (item.units < 5) item.status = 'critical';
+                else if (item.units < 20) item.status = 'low';
+                else item.status = 'healthy';
+                
+                renderBloodCards();
+                renderInventoryTable();
+                updateStats();
+            }
+        }
+
+        // Request transfer
+        function requestTransfer(bloodType) {
+            if (confirm(`Request transfer for ${bloodType} blood?`)) {
+                showNotification(`Transfer request for ${bloodType} submitted`, 'success');
+            }
+        }
+
+        // Mark all alerts as read
+        function markAllAsRead() {
+            const alertsList = document.getElementById('alertsList');
+            alertsList.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--dark-gray);"><i class="fas fa-check-circle" style="font-size: 48px; margin-bottom: 20px; color: var(--accent);"></i><p>All alerts marked as read</p></div>';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#d4edda' : '#cce5ff'};
+                color: ${type === 'success' ? '#155724' : '#004085'};
+                padding: 16px 20px;
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                box-shadow: var(--shadow);
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+                max-width: 400px;
+                border-left: 4px solid ${type === 'success' ? '#28a745' : '#007bff'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initInventory();
+            
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Auto-refresh every 5 minutes
+            setInterval(() => {
+                updateStats();
+            }, 300000); // 5 minutes
+        });
+        fetch("http://127.0.0.1:5000/donors")
+.then(res => res.json())
+.then(data => console.log(data));
+
+    </script>
+</body>
+</html>

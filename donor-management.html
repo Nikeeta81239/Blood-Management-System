@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donors - LifeStream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --primary: #e53935;
+            --primary-light: #ff6b6b;
+            --primary-dark: #c62828;
+            --secondary: #2d3436;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --dark-gray: #495057;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--secondary);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Header */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 18px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--dark-gray);
+            max-width: 600px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            position: sticky;
+            top: 80px;
+            z-index: 900;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 57, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-emergency {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: var(--white);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Donor Grid */
+        .donor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .donor-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .donor-header {
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(229, 57, 53, 0.1), rgba(0, 184, 148, 0.1));
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .donor-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .donor-info h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .donor-info p {
+            color: var(--dark-gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donor-body {
+            padding: 25px;
+        }
+
+        .donor-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: var(--radius-sm);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .donor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .tag.available {
+            background: rgba(0, 184, 148, 0.1);
+            color: var(--accent);
+        }
+
+        .tag.recent {
+            background: rgba(255, 165, 2, 0.1);
+            color: #ffa502;
+        }
+
+        .tag.verified {
+            background: rgba(0, 123, 255, 0.1);
+            color: #007bff;
+        }
+
+        .donor-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .page-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-box .label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+        }
+
+        .map-placeholder i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .donor-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(229, 57, 53, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <span class="logo-text">LifeStream</span>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="donor-management.html" class="nav-link active">Donors</a>
+                    <a href="blood-inventory.html" class="nav-link">Inventory</a>
+                    <a href="blood-request.html" class="nav-link">Request</a>
+                    <a href="blood-bank.html" class="nav-link">Blood Banks</a>
+                </nav>
+                <div>
+                    <a href="blood-request.html" class="btn btn-emergency">Emergency</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Find Blood Donors</h1>
+            <p>Connect with verified donors in your area. Filter by blood group, location, and availability.</p>
+        </div>
+    </section>
+
+    <!-- Stats Summary -->
+    <section class="container">
+        <div class="stats-summary">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="value" id="totalDonors">1,247</div>
+                    <div class="label">Active Donors</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="availableNow">842</div>
+                    <div class="label">Available Now</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="recentDonations">356</div>
+                    <div class="label">Donations This Month</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value">98%</div>
+                    <div class="label">Response Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="container">
+        <div class="filter-section">
+            <form id="donorFilterForm">
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label for="bloodGroup"><i class="fas fa-tint"></i> Blood Group</label>
+                        <select id="bloodGroup" class="form-control">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="location" class="form-control" placeholder="City, State or ZIP">
+                    </div>
+                    <div class="form-group">
+                        <label for="availability"><i class="fas fa-clock"></i> Availability</label>
+                        <select id="availability" class="form-control">
+                            <option value="">Any Time</option>
+                            <option value="now">Available Now</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="distance"><i class="fas fa-road"></i> Distance</label>
+                        <select id="distance" class="form-control">
+                            <option value="5">Within 5 km</option>
+                            <option value="10" selected>Within 10 km</option>
+                            <option value="25">Within 25 km</option>
+                            <option value="50">Within 50 km</option>
+                            <option value="100">Within 100 km</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label for="lastDonation"><i class="fas fa-calendar"></i> Last Donation</label>
+                        <select id="lastDonation" class="form-control">
+                            <option value="">Any Time</option>
+                            <option value="3">Within 3 months</option>
+                            <option value="6">Within 6 months</option>
+                            <option value="12">Within 1 year</option>
+                            <option value="never">Never Donated</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender"><i class="fas fa-user"></i> Gender</label>
+                        <select id="gender" class="form-control">
+                            <option value="">Any Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ageRange"><i class="fas fa-birthday-cake"></i> Age Range</label>
+                        <select id="ageRange" class="form-control">
+                            <option value="">All Ages</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-45">36-45</option>
+                            <option value="46-60">46-60</option>
+                            <option value="60+">60+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sortBy"><i class="fas fa-sort"></i> Sort By</label>
+                        <select id="sortBy" class="form-control">
+                            <option value="distance">Nearest First</option>
+                            <option value="recent">Most Recent</option>
+                            <option value="donations">Most Donations</option>
+                            <option value="availability">Availability</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Search Donors
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </button>
+                    <a href="register.html" class="btn btn-secondary">
+                        <i class="fas fa-user-plus"></i> Become Donor
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="container">
+        <div class="map-section">
+            <h3 style="margin-bottom: 20px; color: var(--secondary);">
+                <i class="fas fa-map"></i> Donors Near You
+            </h3>
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Interactive map showing donor locations</p>
+                <p style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Enable location services for accurate results</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donor Grid -->
+    <section class="container">
+        <div id="donorResults">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="color: var(--secondary);">Available Donors <span id="resultCount" style="color: var(--primary);">(24)</span></h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <span style="font-size: 14px; color: var(--dark-gray);">Show:</span>
+                    <select style="padding: 8px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm);">
+                        <option>All Donors</option>
+                        <option>Available Now</option>
+                        <option>Verified Only</option>
+                    </select>
+                </div>
+            </div>
+            <div class="donor-grid" id="donorGrid">
+                <!-- Donor cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination -->
+    <section class="container">
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <div class="logo-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <span class="logo-text">LifeStream</span>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7);">Connecting donors with recipients through intelligent blood management solutions.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="donor-management.html">Find Donors</a></li>
+                        <li><a href="blood-inventory.html">Blood Inventory</a></li>
+                        <li><a href="blood-request.html">Request Blood</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 1800-123-HELP</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> donors@lifestream.org</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> 24/7 Support</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LifeStream Blood Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample donor data
+        const donors = [
+            {
+                id: 1,
+                name: "Rajesh Kumar",
+                bloodGroup: "O+",
+                location: "Mumbai, Maharashtra",
+                distance: "2.5 km",
+                donations: 12,
+                lastDonation: "45 days ago",
+                availability: "Available Today",
+                status: "available",
+                age: 32,
+                gender: "male",
+                verified: true
+            },
+            {
+                id: 2,
+                name: "Priya Sharma",
+                bloodGroup: "A-",
+                location: "Delhi, NCR",
+                distance: "4.2 km",
+                donations: 8,
+                lastDonation: "3 months ago",
+                availability: "Available Now",
+                status: "available",
+                age: 28,
+                gender: "female",
+                verified: true
+            },
+            {
+                id: 3,
+                name: "Amit Patel",
+                bloodGroup: "B+",
+                location: "Bangalore, Karnataka",
+                distance: "1.8 km",
+                donations: 15,
+                lastDonation: "60 days ago",
+                availability: "This Weekend",
+                status: "available",
+                age: 35,
+                gender: "male",
+                verified: true
+            },
+            {
+                id: 4,
+                name: "Sunita Singh",
+                bloodGroup: "AB+",
+                location: "Chennai, Tamil Nadu",
+                distance: "6.5 km",
+                donations: 5,
+                lastDonation: "4 months ago",
+                availability: "Next Week",
+                status: "available",
+                age: 42,
+                gender: "female",
+                verified: false
+            },
+            {
+                id: 5,
+                name: "Vikram Mehta",
+                bloodGroup: "O-",
+                location: "Kolkata, West Bengal",
+                distance: "3.1 km",
+                donations: 20,
+                lastDonation: "30 days ago",
+                availability: "Available Now",
+                status: "available",
+                age: 29,
+                gender: "male",
+                verified: true
+            },
+            {
+                id: 6,
+                name: "Anjali Reddy",
+                bloodGroup: "A+",
+                location: "Hyderabad, Telangana",
+                distance: "5.7 km",
+                donations: 7,
+                lastDonation: "2 months ago",
+                availability: "Available Today",
+                status: "available",
+                age: 31,
+                gender: "female",
+                verified: true
+            },
+            {
+                id: 7,
+                name: "Rohit Verma",
+                bloodGroup: "B-",
+                location: "Pune, Maharashtra",
+                distance: "7.2 km",
+                donations: 3,
+                lastDonation: "6 months ago",
+                availability: "Not Available",
+                status: "unavailable",
+                age: 38,
+                gender: "male",
+                verified: true
+            },
+            {
+                id: 8,
+                name: "Neha Gupta",
+                bloodGroup: "AB-",
+                location: "Ahmedabad, Gujarat",
+                distance: "8.9 km",
+                donations: 10,
+                lastDonation: "45 days ago",
+                availability: "Available Now",
+                status: "available",
+                age: 27,
+                gender: "female",
+                verified: true
+            }
+        ];
+
+        // Filter donors
+        function filterDonors() {
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const location = document.getElementById('location').value.toLowerCase();
+            const availability = document.getElementById('availability').value;
+            const lastDonation = document.getElementById('lastDonation').value;
+            const gender = document.getElementById('gender').value;
+            const ageRange = document.getElementById('ageRange').value;
+            
+            let filtered = donors.filter(donor => {
+                // Filter by blood group
+                if (bloodGroup && donor.bloodGroup !== bloodGroup) return false;
+                
+                // Filter by location
+                if (location && !donor.location.toLowerCase().includes(location)) return false;
+                
+                // Filter by availability
+                if (availability === 'now' && donor.availability !== 'Available Now') return false;
+                if (availability === 'today' && !donor.availability.includes('Today')) return false;
+                
+                // Filter by last donation
+                if (lastDonation === '3' && parseInt(donor.lastDonation) > 90) return false;
+                if (lastDonation === '6' && parseInt(donor.lastDonation) > 180) return false;
+                
+                // Filter by gender
+                if (gender && donor.gender !== gender) return false;
+                
+                // Filter by age range
+                if (ageRange) {
+                    const [min, max] = ageRange.split('-').map(Number);
+                    if (max) {
+                        if (donor.age < min || donor.age > max) return false;
+                    } else if (ageRange === '60+') {
+                        if (donor.age < 60) return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            // Sort donors
+            const sortBy = document.getElementById('sortBy').value;
+            filtered.sort((a, b) => {
+                if (sortBy === 'distance') {
+                    return parseFloat(a.distance) - parseFloat(b.distance);
+                } else if (sortBy === 'recent') {
+                    return parseInt(b.lastDonation) - parseInt(a.lastDonation);
+                } else if (sortBy === 'donations') {
+                    return b.donations - a.donations;
+                }
+                return 0;
+            });
+            
+            return filtered;
+        }
+
+        // Render donors
+        function renderDonors(donorsToShow) {
+            const grid = document.getElementById('donorGrid');
+            grid.innerHTML = '';
+            
+            donorsToShow.forEach(donor => {
+                const card = document.createElement('div');
+                card.className = 'donor-card';
+                
+                // Get initials for avatar
+                const initials = donor.name.split(' ').map(n => n[0]).join('');
+                
+                card.innerHTML = `
+                    <div class="donor-header">
+                        <div class="donor-avatar">${initials}</div>
+                        <div class="donor-info">
+                            <h3>${donor.name}</h3>
+                            <p><i class="fas fa-tint" style="color: var(--primary);"></i> Blood Group: <strong>${donor.bloodGroup}</strong></p>
+                            <p><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> ${donor.location} (${donor.distance})</p>
+                        </div>
+                    </div>
+                    <div class="donor-body">
+                        <div class="donor-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${donor.donations}</div>
+                                <div class="stat-label">Donations</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${donor.age}</div>
+                                <div class="stat-label">Age</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${donor.gender === 'male' ? 'M' : 'F'}</div>
+                                <div class="stat-label">Gender</div>
+                            </div>
+                        </div>
+                        <div class="donor-tags">
+                            <span class="tag ${donor.status}">${donor.availability}</span>
+                            <span class="tag recent">Last: ${donor.lastDonation}</span>
+                            ${donor.verified ? '<span class="tag verified"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                        </div>
+                        <div class="donor-actions">
+                            <button class="btn btn-primary" onclick="requestDonor(${donor.id})" style="flex: 1;">
+                                <i class="fas fa-hand-holding-heart"></i> Request
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewDonorProfile(${donor.id})" style="flex: 1;">
+                                <i class="fas fa-eye"></i> View Profile
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            // Update result count
+            document.getElementById('resultCount').textContent = `(${donorsToShow.length})`;
+            
+            // Update stats
+            updateStats(donorsToShow);
+        }
+
+        // Update statistics
+        function updateStats(filteredDonors) {
+            const total = filteredDonors.length;
+            const availableNow = filteredDonors.filter(d => d.availability === 'Available Now').length;
+            const recentDonations = filteredDonors.filter(d => parseInt(d.lastDonation) < 90).length;
+            
+            document.getElementById('totalDonors').textContent = total;
+            document.getElementById('availableNow').textContent = availableNow;
+            document.getElementById('recentDonations').textContent = recentDonations;
+        }
+
+        // Request donor
+        function requestDonor(donorId) {
+            const donor = donors.find(d => d.id === donorId);
+            if (confirm(`Send blood request to ${donor.name} (${donor.bloodGroup})?`)) {
+                showNotification(`Request sent to ${donor.name}. They will contact you shortly.`, 'success');
+            }
+        }
+
+        // View donor profile
+        function viewDonorProfile(donorId) {
+            const donor = donors.find(d => d.id === donorId);
+            alert(`Profile: ${donor.name}\nBlood Group: ${donor.bloodGroup}\nLocation: ${donor.location}\nTotal Donations: ${donor.donations}\nLast Donation: ${donor.lastDonation}\nAvailability: ${donor.availability}`);
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('donorFilterForm').reset();
+            renderDonors(donors);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#d4edda' : '#cce5ff'};
+                color: ${type === 'success' ? '#155724' : '#004085'};
+                padding: 16px 20px;
+                border-radius: var(--radius-sm);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                box-shadow: var(--shadow);
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+                max-width: 400px;
+                border-left: 4px solid ${type === 'success' ? '#28a745' : '#007bff'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial donors
+            renderDonors(donors);
+            
+            // Handle form submission
+            document.getElementById('donorFilterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const filtered = filterDonors();
+                renderDonors(filtered);
+            });
+            
+            // Add animation styles
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+        fetch("http://127.0.0.1:5000/donor", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({
+    name: name.value,
+    blood_group: bloodGroup.value,
+    city: city.value,
+    phone: phone.value
+  })
+});
+
+    </script>
+</body>
+</html>
