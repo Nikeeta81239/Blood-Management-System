@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,8 @@
             --light-gray: #e9ecef;
             --dark-gray: #495057;
             --white: #ffffff;
-            --shadow: 0 8px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.12);
             --radius: 12px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -51,7 +52,7 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             z-index: 1000;
             padding: 18px 0;
         }
@@ -240,9 +241,17 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
 
         /* Donor Grid */
@@ -522,15 +531,15 @@
             .donor-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .filter-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .page-header h1 {
                 font-size: 32px;
             }
-            
+
             .stats-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
@@ -549,10 +558,13 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
@@ -717,7 +729,8 @@
             <div class="map-placeholder">
                 <i class="fas fa-map-marked-alt"></i>
                 <p>Interactive map showing donor locations</p>
-                <p style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Enable location services for accurate results</p>
+                <p style="font-size: 14px; margin-top: 10px; opacity: 0.7;">Enable location services for accurate
+                    results</p>
             </div>
         </div>
     </section>
@@ -726,7 +739,8 @@
     <section class="container">
         <div id="donorResults">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-                <h3 style="color: var(--secondary);">Available Donors <span id="resultCount" style="color: var(--primary);">(24)</span></h3>
+                <h3 style="color: var(--secondary);">Available Donors <span id="resultCount"
+                        style="color: var(--primary);">(24)</span></h3>
                 <div style="display: flex; gap: 10px; align-items: center;">
                     <span style="font-size: 14px; color: var(--dark-gray);">Show:</span>
                     <select style="padding: 8px; border: 1px solid var(--light-gray); border-radius: var(--radius-sm);">
@@ -760,7 +774,8 @@
                         </div>
                         <span class="logo-text">LifeStream</span>
                     </div>
-                    <p style="color: rgba(255,255,255,0.7);">Connecting donors with recipients through intelligent blood management solutions.</p>
+                    <p style="color: rgba(255,255,255,0.7);">Connecting donors with recipients through intelligent blood
+                        management solutions.</p>
                 </div>
                 <div class="footer-col">
                     <h3>Quick Links</h3>
@@ -787,121 +802,32 @@
     </footer>
 
     <script>
-        // Sample donor data
-        const donors = [
-            {
-                id: 1,
-                name: "Rajesh Kumar",
-                bloodGroup: "O+",
-                location: "Mumbai, Maharashtra",
-                distance: "2.5 km",
-                donations: 12,
-                lastDonation: "45 days ago",
-                availability: "Available Today",
-                status: "available",
-                age: 32,
-                gender: "male",
-                verified: true
-            },
-            {
-                id: 2,
-                name: "Priya Sharma",
-                bloodGroup: "A-",
-                location: "Delhi, NCR",
-                distance: "4.2 km",
-                donations: 8,
-                lastDonation: "3 months ago",
-                availability: "Available Now",
-                status: "available",
-                age: 28,
-                gender: "female",
-                verified: true
-            },
-            {
-                id: 3,
-                name: "Amit Patel",
-                bloodGroup: "B+",
-                location: "Bangalore, Karnataka",
-                distance: "1.8 km",
-                donations: 15,
-                lastDonation: "60 days ago",
-                availability: "This Weekend",
-                status: "available",
-                age: 35,
-                gender: "male",
-                verified: true
-            },
-            {
-                id: 4,
-                name: "Sunita Singh",
-                bloodGroup: "AB+",
-                location: "Chennai, Tamil Nadu",
-                distance: "6.5 km",
-                donations: 5,
-                lastDonation: "4 months ago",
-                availability: "Next Week",
-                status: "available",
-                age: 42,
-                gender: "female",
-                verified: false
-            },
-            {
-                id: 5,
-                name: "Vikram Mehta",
-                bloodGroup: "O-",
-                location: "Kolkata, West Bengal",
-                distance: "3.1 km",
-                donations: 20,
-                lastDonation: "30 days ago",
-                availability: "Available Now",
-                status: "available",
-                age: 29,
-                gender: "male",
-                verified: true
-            },
-            {
-                id: 6,
-                name: "Anjali Reddy",
-                bloodGroup: "A+",
-                location: "Hyderabad, Telangana",
-                distance: "5.7 km",
-                donations: 7,
-                lastDonation: "2 months ago",
-                availability: "Available Today",
-                status: "available",
-                age: 31,
-                gender: "female",
-                verified: true
-            },
-            {
-                id: 7,
-                name: "Rohit Verma",
-                bloodGroup: "B-",
-                location: "Pune, Maharashtra",
-                distance: "7.2 km",
-                donations: 3,
-                lastDonation: "6 months ago",
-                availability: "Not Available",
-                status: "unavailable",
-                age: 38,
-                gender: "male",
-                verified: true
-            },
-            {
-                id: 8,
-                name: "Neha Gupta",
-                bloodGroup: "AB-",
-                location: "Ahmedabad, Gujarat",
-                distance: "8.9 km",
-                donations: 10,
-                lastDonation: "45 days ago",
-                availability: "Available Now",
-                status: "available",
-                age: 27,
-                gender: "female",
-                verified: true
+        let donors = [];
+
+        async function fetchDonors() {
+            try {
+                const response = await fetch("http://127.0.0.1:5000/donors");
+                const data = await response.json();
+                donors = data.map((d, index) => ({
+                    id: index + 1,
+                    name: d.name,
+                    bloodGroup: d.blood_group,
+                    location: d.city,
+                    distance: "Nearby",
+                    donations: Math.floor(Math.random() * 20),
+                    lastDonation: "Recent",
+                    availability: "Available Now",
+                    status: "available",
+                    age: 25 + Math.floor(Math.random() * 30),
+                    gender: "N/A",
+                    verified: true
+                }));
+                renderDonors(donors);
+            } catch (error) {
+                console.error("Error fetching donors:", error);
+                showNotification("Could not load donors from server.", "error");
             }
-        ];
+        }
 
         // Filter donors
         function filterDonors() {
@@ -911,25 +837,25 @@
             const lastDonation = document.getElementById('lastDonation').value;
             const gender = document.getElementById('gender').value;
             const ageRange = document.getElementById('ageRange').value;
-            
+
             let filtered = donors.filter(donor => {
                 // Filter by blood group
                 if (bloodGroup && donor.bloodGroup !== bloodGroup) return false;
-                
+
                 // Filter by location
                 if (location && !donor.location.toLowerCase().includes(location)) return false;
-                
+
                 // Filter by availability
                 if (availability === 'now' && donor.availability !== 'Available Now') return false;
                 if (availability === 'today' && !donor.availability.includes('Today')) return false;
-                
+
                 // Filter by last donation
                 if (lastDonation === '3' && parseInt(donor.lastDonation) > 90) return false;
                 if (lastDonation === '6' && parseInt(donor.lastDonation) > 180) return false;
-                
+
                 // Filter by gender
                 if (gender && donor.gender !== gender) return false;
-                
+
                 // Filter by age range
                 if (ageRange) {
                     const [min, max] = ageRange.split('-').map(Number);
@@ -939,10 +865,10 @@
                         if (donor.age < 60) return false;
                     }
                 }
-                
+
                 return true;
             });
-            
+
             // Sort donors
             const sortBy = document.getElementById('sortBy').value;
             filtered.sort((a, b) => {
@@ -955,7 +881,7 @@
                 }
                 return 0;
             });
-            
+
             return filtered;
         }
 
@@ -963,14 +889,14 @@
         function renderDonors(donorsToShow) {
             const grid = document.getElementById('donorGrid');
             grid.innerHTML = '';
-            
+
             donorsToShow.forEach(donor => {
                 const card = document.createElement('div');
                 card.className = 'donor-card';
-                
+
                 // Get initials for avatar
                 const initials = donor.name.split(' ').map(n => n[0]).join('');
-                
+
                 card.innerHTML = `
                     <div class="donor-header">
                         <div class="donor-avatar">${initials}</div>
@@ -1012,10 +938,10 @@
                 `;
                 grid.appendChild(card);
             });
-            
+
             // Update result count
             document.getElementById('resultCount').textContent = `(${donorsToShow.length})`;
-            
+
             // Update stats
             updateStats(donorsToShow);
         }
@@ -1025,7 +951,7 @@
             const total = filteredDonors.length;
             const availableNow = filteredDonors.filter(d => d.availability === 'Available Now').length;
             const recentDonations = filteredDonors.filter(d => parseInt(d.lastDonation) < 90).length;
-            
+
             document.getElementById('totalDonors').textContent = total;
             document.getElementById('availableNow').textContent = availableNow;
             document.getElementById('recentDonations').textContent = recentDonations;
@@ -1055,7 +981,7 @@
         function showNotification(message, type = 'info') {
             const notification = document.createElement('div');
             notification.className = `notification notification-${type}`;
-            
+
             notification.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
@@ -1065,7 +991,7 @@
                     <i class="fas fa-times"></i>
                 </button>
             `;
-            
+
             notification.style.cssText = `
                 position: fixed;
                 top: 100px;
@@ -1084,9 +1010,9 @@
                 max-width: 400px;
                 border-left: 4px solid ${type === 'success' ? '#28a745' : '#007bff'};
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             setTimeout(() => {
                 if (notification.parentNode) {
                     notification.remove();
@@ -1095,17 +1021,16 @@
         }
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            // Render initial donors
-            renderDonors(donors);
-            
+        document.addEventListener('DOMContentLoaded', function () {
+            fetchDonors();
+
             // Handle form submission
-            document.getElementById('donorFilterForm').addEventListener('submit', function(e) {
+            document.getElementById('donorFilterForm').addEventListener('submit', function (e) {
                 e.preventDefault();
                 const filtered = filterDonors();
                 renderDonors(filtered);
             });
-            
+
             // Add animation styles
             const style = document.createElement('style');
             style.textContent = `
@@ -1116,17 +1041,8 @@
             `;
             document.head.appendChild(style);
         });
-        fetch("http://127.0.0.1:5000/donor", {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({
-    name: name.value,
-    blood_group: bloodGroup.value,
-    city: city.value,
-    phone: phone.value
-  })
-});
 
     </script>
 </body>
+
 </html>

@@ -1,10 +1,11 @@
 # app.py
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
-from sqlalchemy import text  # <-- important for raw SQL
+from sqlalchemy import text
+import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=".", static_url_path="")
 CORS(app)
 
 # ================= MYSQL CONFIG =================
@@ -52,12 +53,15 @@ class Contact(db.Model):
 
 @app.route("/")
 def home():
-    return "✅ Blood Management Backend is running!"
+    return send_from_directory(".", "index.html")
+
+@app.route("/<path:path>")
+def serve_static(path):
+    return send_from_directory(".", path)
 
 @app.route("/db-test")
 def db_test():
     try:
-        # FIX: wrap raw SQL in text()
         db.session.execute(text("SELECT 1"))
         return "✅ Database connected successfully!"
     except Exception as e:
@@ -74,10 +78,20 @@ def register():
     user = User(
         name=data["name"],
         email=data["email"],
-        password=data["password"],  # hash later if needed
+        password=data["password"],
         role=data.get("role", "donor")
     )
     db.session.add(user)
+    
+    if data.get("role") == "donor":
+        donor = Donor(
+            name=data["name"],
+            blood_group=data.get("blood_group", "O+"),
+            city=data.get("city", "Unknown"),
+            phone=data.get("phone", "Unknown")
+        )
+        db.session.add(donor)
+        
     db.session.commit()
     return jsonify({"message": "Registration successful"}), 201
 
@@ -138,5 +152,5 @@ def contact():
 # ================= RUN =================
 if __name__ == "__main__":
     with app.app_context():
-        db.create_all()  # creates tables if not exist
+        db.create_all()
     app.run(debug=True)

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,8 @@
             --light-gray: #e9ecef;
             --dark-gray: #495057;
             --white: #ffffff;
-            --shadow: 0 8px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.12);
             --radius: 12px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -51,7 +52,7 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             z-index: 1000;
             padding: 18px 0;
         }
@@ -491,11 +492,30 @@
             display: inline-block;
         }
 
-        .status-pending { background: #fff3cd; color: #856404; }
-        .status-processing { background: #cce5ff; color: #004085; }
-        .status-approved { background: #d4edda; color: #155724; }
-        .status-completed { background: #d1ecf1; color: #0c5460; }
-        .status-rejected { background: #f8d7da; color: #721c24; }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
 
         /* Buttons */
         .btn {
@@ -604,11 +624,11 @@
             .dashboard {
                 grid-template-columns: 1fr;
             }
-            
+
             .sidebar {
                 position: static;
             }
-            
+
             .quick-actions {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -620,11 +640,11 @@
                 gap: 20px;
                 align-items: flex-start;
             }
-            
+
             .quick-actions {
                 grid-template-columns: 1fr;
             }
-            
+
             .dashboard-stats {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -634,7 +654,7 @@
             .dashboard-stats {
                 grid-template-columns: 1fr;
             }
-            
+
             .header-content {
                 flex-direction: column;
                 gap: 15px;
@@ -653,7 +673,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Modal */
@@ -676,8 +698,13 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         .modal-content {
@@ -737,6 +764,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
@@ -1095,7 +1123,8 @@
             <button class="close-modal" onclick="closeModal()">&times;</button>
             <div class="modal-header">
                 <h2>Add Blood Stock</h2>
-                <p style="color: var(--dark-gray); font-size: 14px; margin-top: 5px;">Add new blood units to inventory</p>
+                <p style="color: var(--dark-gray); font-size: 14px; margin-top: 5px;">Add new blood units to inventory
+                </p>
             </div>
             <form id="addStockForm">
                 <div class="form-group">
@@ -1136,7 +1165,8 @@
                 </div>
                 <div class="form-group">
                     <label for="stockNotes">Notes</label>
-                    <textarea id="stockNotes" class="form-control" rows="3" placeholder="Any additional notes"></textarea>
+                    <textarea id="stockNotes" class="form-control" rows="3"
+                        placeholder="Any additional notes"></textarea>
                 </div>
                 <div style="display: flex; gap: 15px; margin-top: 30px;">
                     <button type="submit" class="btn btn-primary" style="flex: 1;">
@@ -1154,7 +1184,7 @@
         // Modal functions
         function showAddStockModal() {
             document.getElementById('addStockModal').classList.add('active');
-            
+
             // Set default expiry date to 42 days from now
             const expiryDate = new Date();
             expiryDate.setDate(expiryDate.getDate() + 42);
@@ -1205,25 +1235,25 @@
         }
 
         // Form submission
-        document.getElementById('addStockForm').addEventListener('submit', function(e) {
+        document.getElementById('addStockForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
-            
+
             submitBtn.innerHTML = '<div class="loading"></div> Adding...';
             submitBtn.disabled = true;
-            
+
             // Simulate API call
             setTimeout(() => {
                 const bloodType = document.getElementById('stockBloodType').value;
                 const quantity = document.getElementById('stockQuantity').value;
-                
+
                 showNotification(`${quantity} units of ${bloodType} added to inventory`, 'success');
-                
+
                 closeModal();
                 this.reset();
-                
+
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }, 1500);
@@ -1233,7 +1263,7 @@
         function showNotification(message, type = 'info') {
             const notification = document.createElement('div');
             notification.className = `notification notification-${type}`;
-            
+
             notification.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
@@ -1243,7 +1273,7 @@
                     <i class="fas fa-times"></i>
                 </button>
             `;
-            
+
             notification.style.cssText = `
                 position: fixed;
                 top: 100px;
@@ -1262,9 +1292,9 @@
                 max-width: 400px;
                 border-left: 4px solid ${type === 'success' ? '#28a745' : '#007bff'};
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             setTimeout(() => {
                 if (notification.parentNode) {
                     notification.remove();
@@ -1284,8 +1314,41 @@
             alert('Redirecting to activity log...');
         }
 
+        async function fetchPendingRequests() {
+            try {
+                const response = await fetch("http://127.0.0.1:5000/blood-request");
+                const requests = await response.json();
+                const tableBody = document.getElementById('pendingRequests');
+                tableBody.innerHTML = '';
+
+                requests.filter(r => r.status === 'pending').forEach(r => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>REQ-${r.id}</td>
+                        <td>${r.hospital}</td>
+                        <td>${r.blood_group}</td>
+                        <td>1</td>
+                        <td><span style="color: #ff4757; font-weight: 600;">Normal</span></td>
+                        <td>Recent</td>
+                        <td><span class="status-badge status-pending">${r.status}</span></td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" onclick="approveRequest('REQ-${r.id}')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Error fetching requests:", error);
+                showNotification("Could not load requests from server.", "error");
+            }
+        }
+
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
+            fetchPendingRequests();
+
             // Add animation styles
             const style = document.createElement('style');
             style.textContent = `
@@ -1295,12 +1358,8 @@
                 }
             `;
             document.head.appendChild(style);
-            
-            // Auto-refresh data every 2 minutes
-            setInterval(() => {
-                console.log('Auto-refreshing dashboard data...');
-            }, 120000);
         });
     </script>
 </body>
+
 </html>

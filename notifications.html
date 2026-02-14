@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,8 @@
             --light-gray: #e9ecef;
             --dark-gray: #495057;
             --white: #ffffff;
-            --shadow: 0 8px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.12);
             --radius: 16px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -51,7 +52,7 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
             z-index: 1000;
             padding: 18px 0;
         }
@@ -196,10 +197,21 @@
             height: 4px;
         }
 
-        .stat-card.emergency:before { background: linear-gradient(90deg, #ff4757, #ff6b81); }
-        .stat-card.warning:before { background: linear-gradient(90deg, #ffa502, #ffb142); }
-        .stat-card.info:before { background: linear-gradient(90deg, #2ed573, #00b894); }
-        .stat-card.success:before { background: linear-gradient(90deg, #3742fa, #5352ed); }
+        .stat-card.emergency:before {
+            background: linear-gradient(90deg, #ff4757, #ff6b81);
+        }
+
+        .stat-card.warning:before {
+            background: linear-gradient(90deg, #ffa502, #ffb142);
+        }
+
+        .stat-card.info:before {
+            background: linear-gradient(90deg, #2ed573, #00b894);
+        }
+
+        .stat-card.success:before {
+            background: linear-gradient(90deg, #3742fa, #5352ed);
+        }
 
         .stat-card:hover {
             transform: translateY(-5px);
@@ -376,8 +388,15 @@
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .alert-item.unread {
@@ -492,11 +511,30 @@
             display: inline-block;
         }
 
-        .badge-emergency { background: rgba(255, 71, 87, 0.1); color: #ff4757; }
-        .badge-warning { background: rgba(255, 165, 2, 0.1); color: #ffa502; }
-        .badge-info { background: rgba(46, 213, 115, 0.1); color: #2ed573; }
-        .badge-success { background: rgba(55, 66, 250, 0.1); color: #3742fa; }
-        .badge-unread { background: rgba(229, 57, 53, 0.1); color: var(--primary); }
+        .badge-emergency {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
+
+        .badge-warning {
+            background: rgba(255, 165, 2, 0.1);
+            color: #ffa502;
+        }
+
+        .badge-info {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ed573;
+        }
+
+        .badge-success {
+            background: rgba(55, 66, 250, 0.1);
+            color: #3742fa;
+        }
+
+        .badge-unread {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--primary);
+        }
 
         /* Alert Preferences */
         .preferences-section {
@@ -574,11 +612,11 @@
             border-radius: 50%;
         }
 
-        input:checked + .slider {
+        input:checked+.slider {
             background-color: var(--primary);
         }
 
-        input:checked + .slider:before {
+        input:checked+.slider:before {
             transform: translateX(26px);
         }
 
@@ -696,34 +734,34 @@
             .page-header h1 {
                 font-size: 32px;
             }
-            
+
             .dashboard-stats {
                 grid-template-columns: 1fr;
             }
-            
+
             .section-header {
                 flex-direction: column;
                 gap: 20px;
                 align-items: flex-start;
             }
-            
+
             .filter-controls {
                 width: 100%;
                 justify-content: flex-start;
             }
-            
+
             .realtime-content {
                 flex-direction: column;
                 gap: 20px;
                 text-align: center;
             }
-            
+
             .alert-header {
                 flex-direction: column;
                 gap: 10px;
                 align-items: flex-start;
             }
-            
+
             .alert-time {
                 align-self: flex-end;
             }
@@ -768,7 +806,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Notification Sound Toggle */
@@ -822,13 +862,33 @@
             color: var(--dark-gray);
         }
 
-        .category-tag.blood-request { background: rgba(229, 57, 53, 0.1); color: var(--primary); }
-        .category-tag.donation { background: rgba(46, 213, 115, 0.1); color: #2ed573; }
-        .category-tag.inventory { background: rgba(55, 66, 250, 0.1); color: #3742fa; }
-        .category-tag.system { background: rgba(255, 165, 2, 0.1); color: #ffa502; }
-        .category-tag.emergency { background: rgba(255, 71, 87, 0.1); color: #ff4757; }
+        .category-tag.blood-request {
+            background: rgba(229, 57, 53, 0.1);
+            color: var(--primary);
+        }
+
+        .category-tag.donation {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ed573;
+        }
+
+        .category-tag.inventory {
+            background: rgba(55, 66, 250, 0.1);
+            color: #3742fa;
+        }
+
+        .category-tag.system {
+            background: rgba(255, 165, 2, 0.1);
+            color: #ffa502;
+        }
+
+        .category-tag.emergency {
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
@@ -968,18 +1028,21 @@
                 </button>
             </div>
 
-            <p style="color: var(--dark-gray); margin-bottom: 20px;">Customize how and when you receive notifications</p>
+            <p style="color: var(--dark-gray); margin-bottom: 20px;">Customize how and when you receive notifications
+            </p>
 
             <div class="preferences-grid">
                 <div class="preference-card">
                     <div class="preference-header">
-                        <h4><i class="fas fa-bell" style="color: var(--primary); margin-right: 10px;"></i> Emergency Alerts</h4>
+                        <h4><i class="fas fa-bell" style="color: var(--primary); margin-right: 10px;"></i> Emergency
+                            Alerts</h4>
                         <label class="toggle-switch">
                             <input type="checkbox" id="emergencyAlerts" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Receive immediate notifications for emergency blood requests</p>
+                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Receive immediate
+                        notifications for emergency blood requests</p>
                     <ul class="preference-list">
                         <li>
                             <label class="toggle-switch" style="width: 40px; height: 20px;">
@@ -1007,13 +1070,15 @@
 
                 <div class="preference-card">
                     <div class="preference-header">
-                        <h4><i class="fas fa-tint" style="color: var(--primary); margin-right: 10px;"></i> Blood Stock Updates</h4>
+                        <h4><i class="fas fa-tint" style="color: var(--primary); margin-right: 10px;"></i> Blood Stock
+                            Updates</h4>
                         <label class="toggle-switch">
                             <input type="checkbox" id="stockAlerts" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Get notified about critical blood stock levels</p>
+                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Get notified about
+                        critical blood stock levels</p>
                     <div class="importance-level">
                         <button class="importance-btn active">Critical Only</button>
                         <button class="importance-btn">All Updates</button>
@@ -1022,13 +1087,15 @@
 
                 <div class="preference-card">
                     <div class="preference-header">
-                        <h4><i class="fas fa-calendar" style="color: var(--primary); margin-right: 10px;"></i> Donation Reminders</h4>
+                        <h4><i class="fas fa-calendar" style="color: var(--primary); margin-right: 10px;"></i> Donation
+                            Reminders</h4>
                         <label class="toggle-switch">
                             <input type="checkbox" id="donationAlerts" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Reminders for upcoming donation eligibility</p>
+                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Reminders for upcoming
+                        donation eligibility</p>
                     <ul class="preference-list">
                         <li>
                             <label class="toggle-switch" style="width: 40px; height: 20px;">
@@ -1056,13 +1123,15 @@
 
                 <div class="preference-card">
                     <div class="preference-header">
-                        <h4><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> Local Alerts</h4>
+                        <h4><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i>
+                            Local Alerts</h4>
                         <label class="toggle-switch">
                             <input type="checkbox" id="localAlerts" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Notifications for blood drives and events near you</p>
+                    <p style="font-size: 14px; color: var(--dark-gray); margin-bottom: 15px;">Notifications for blood
+                        drives and events near you</p>
                     <div class="sound-toggle">
                         <label class="toggle-switch">
                             <input type="checkbox" id="soundToggle" checked>
@@ -1085,10 +1154,14 @@
                 </div>
                 <div style="display: flex; gap: 15px; align-items: center;">
                     <div style="display: flex; align-items: center; gap: 10px;">
-                        <div style="width: 12px; height: 12px; background: #ff4757; border-radius: 50%; animation: pulse 1.5s infinite;"></div>
+                        <div
+                            style="width: 12px; height: 12px; background: #ff4757; border-radius: 50%; animation: pulse 1.5s infinite;">
+                        </div>
                         <span>Live Monitoring Active</span>
                     </div>
-                    <button class="btn btn-secondary" style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);" onclick="testAlertSystem()">
+                    <button class="btn btn-secondary"
+                        style="background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3);"
+                        onclick="testAlertSystem()">
                         <i class="fas fa-bell"></i> Test Alert System
                     </button>
                 </div>
@@ -1107,7 +1180,8 @@
                         </div>
                         <span class="logo-text">LifeStream</span>
                     </div>
-                    <p style="color: rgba(255,255,255,0.7);">Real-time alerts and notifications for life-saving blood management.</p>
+                    <p style="color: rgba(255,255,255,0.7);">Real-time alerts and notifications for life-saving blood
+                        management.</p>
                 </div>
                 <div class="footer-col">
                     <h3>Quick Links</h3>
@@ -1138,17 +1212,21 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2023 LifeStream Blood Management System. All rights reserved.</p>
-                <p style="margin-top: 10px; font-size: 12px;">Alert system last updated: <span id="lastUpdateTime">Just now</span></p>
+                <p style="margin-top: 10px; font-size: 12px;">Alert system last updated: <span id="lastUpdateTime">Just
+                        now</span></p>
             </div>
         </div>
     </footer>
 
     <!-- Alert Detail Modal -->
-    <div id="alertDetailModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
-        <div style="background: var(--white); border-radius: var(--radius); padding: 40px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
+    <div id="alertDetailModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div
+            style="background: var(--white); border-radius: var(--radius); padding: 40px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
                 <h3 style="color: var(--secondary);" id="modalTitle">Alert Details</h3>
-                <button onclick="closeAlertModal()" style="background: none; border: none; font-size: 24px; color: var(--dark-gray); cursor: pointer;">&times;</button>
+                <button onclick="closeAlertModal()"
+                    style="background: none; border: none; font-size: 24px; color: var(--dark-gray); cursor: pointer;">&times;</button>
             </div>
             <div id="modalContent">
                 <!-- Alert details will be populated here -->
@@ -1271,10 +1349,10 @@
             renderAlerts();
             updateStats();
             updateUnreadCount();
-            
+
             // Set last update time
             document.getElementById('lastUpdateTime').textContent = 'Just now';
-            
+
             // Start real-time updates simulation
             startRealTimeUpdates();
         }
@@ -1283,9 +1361,9 @@
         function renderAlerts() {
             const container = document.getElementById('alertsContainer');
             container.innerHTML = '';
-            
+
             const filteredAlerts = getFilteredAlerts();
-            
+
             if (filteredAlerts.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
@@ -1299,17 +1377,17 @@
                 `;
                 return;
             }
-            
+
             filteredAlerts.forEach(alert => {
                 const alertItem = document.createElement('div');
                 alertItem.className = `alert-item ${alert.type} ${alert.unread ? 'unread' : ''}`;
                 alertItem.dataset.id = alert.id;
-                
+
                 let icon = 'info-circle';
                 if (alert.type === 'emergency') icon = 'exclamation-triangle';
                 if (alert.type === 'warning') icon = 'exclamation-circle';
                 if (alert.type === 'success') icon = 'check-circle';
-                
+
                 alertItem.innerHTML = `
                     <div class="alert-header">
                         <div class="alert-title">
@@ -1341,14 +1419,14 @@
                         </button>
                     </div>
                 `;
-                
+
                 container.appendChild(alertItem);
             });
         }
 
         // Get filtered alerts
         function getFilteredAlerts() {
-            switch(currentFilter) {
+            switch (currentFilter) {
                 case 'emergency':
                     return displayedAlerts.filter(a => a.type === 'emergency');
                 case 'warning':
@@ -1366,7 +1444,7 @@
             const warningCount = alerts.filter(a => a.type === 'warning').length;
             const infoCount = alerts.filter(a => a.type === 'info').length;
             const successCount = alerts.filter(a => a.type === 'success').length;
-            
+
             document.getElementById('emergencyCount').textContent = emergencyCount;
             document.getElementById('warningCount').textContent = warningCount;
             document.getElementById('infoCount').textContent = infoCount;
@@ -1377,7 +1455,7 @@
         function updateUnreadCount() {
             const unreadCount = alerts.filter(a => a.unread).length;
             document.getElementById('unreadCount').textContent = unreadCount;
-            
+
             // Update browser tab title
             if (unreadCount > 0) {
                 document.title = `(${unreadCount}) Alerts - LifeStream`;
@@ -1389,13 +1467,13 @@
         // Filter alerts
         function filterAlerts(filter) {
             currentFilter = filter;
-            
+
             // Update filter buttons
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             event.target.classList.add('active');
-            
+
             renderAlerts();
         }
 
@@ -1416,7 +1494,7 @@
             const alert = alerts.find(a => a.id === id);
             if (alert) {
                 alert.unread = false;
-                
+
                 // Update UI
                 const alertItem = document.querySelector(`.alert-item[data-id="${id}"]`);
                 if (alertItem) {
@@ -1431,7 +1509,7 @@
                         </button>
                     `;
                 }
-                
+
                 updateUnreadCount();
                 showNotification('Alert marked as read', 'success');
             }
@@ -1441,15 +1519,15 @@
         function viewAlertDetails(id) {
             const alert = alerts.find(a => a.id === id);
             if (!alert) return;
-            
+
             // Mark as read if unread
             if (alert.unread) {
                 markAsRead(id);
             }
-            
+
             // Populate modal
             document.getElementById('modalTitle').textContent = alert.title;
-            
+
             let details = `
                 <div style="margin-bottom: 20px;">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
@@ -1464,7 +1542,7 @@
                     <p style="margin-bottom: 20px;">${alert.message}</p>
                 </div>
             `;
-            
+
             // Add additional details based on alert type
             if (alert.bloodType) {
                 details += `
@@ -1491,7 +1569,7 @@
                     </div>
                 `;
             }
-            
+
             if (alert.location) {
                 details += `
                     <div style="background: var(--light); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 15px;">
@@ -1500,7 +1578,7 @@
                     </div>
                 `;
             }
-            
+
             // Add action buttons
             details += `
                 <div style="display: flex; gap: 10px; margin-top: 30px;">
@@ -1514,7 +1592,7 @@
                     </button>
                 </div>
             `;
-            
+
             document.getElementById('modalContent').innerHTML = details;
             document.getElementById('alertDetailModal').style.display = 'flex';
         }
@@ -1553,7 +1631,7 @@
         function loadMoreAlerts() {
             // In a real app, this would load more alerts from the server
             showNotification('Loading more alerts...', 'info');
-            
+
             // Simulate loading
             setTimeout(() => {
                 showNotification('No more alerts to load', 'info');
@@ -1577,10 +1655,10 @@
             const stockAlerts = document.getElementById('stockAlerts').checked;
             const donationAlerts = document.getElementById('donationAlerts').checked;
             const localAlerts = document.getElementById('localAlerts').checked;
-            
+
             // Show success message
             showNotification('Alert preferences saved successfully', 'success');
-            
+
             // Log preferences (in real app, send to server)
             console.log('Preferences saved:', {
                 emergencyAlerts,
@@ -1594,15 +1672,15 @@
         function testAlertSystem() {
             const btn = event.target.closest('button');
             const originalText = btn.innerHTML;
-            
+
             btn.innerHTML = '<div class="loading"></div> Testing...';
             btn.disabled = true;
-            
+
             // Simulate test
             setTimeout(() => {
                 btn.innerHTML = originalText;
                 btn.disabled = false;
-                
+
                 // Show test notification
                 if (Notification.permission === 'granted') {
                     new Notification('LifeStream Alert Test', {
@@ -1610,7 +1688,7 @@
                         icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23e53935"/><path d="M50,30 L50,60 M40,50 L60,50" stroke="white" stroke-width="8" stroke-linecap="round"/></svg>'
                     });
                 }
-                
+
                 showNotification('Alert system test completed successfully', 'success');
             }, 2000);
         }
@@ -1621,7 +1699,7 @@
             if (alert) {
                 showNotification(`Responding to emergency: ${alert.title}`, 'success');
                 closeAlertModal();
-                
+
                 // Redirect to emergency response page
                 setTimeout(() => {
                     window.location.href = 'blood-request.html?emergency=true';
@@ -1650,7 +1728,7 @@
                 'System maintenance completed successfully',
                 'Emergency blood need in nearby hospital'
             ];
-            
+
             const newAlert = {
                 id: Date.now(),
                 type: alertTypes[Math.floor(Math.random() * alertTypes.length)],
@@ -1661,18 +1739,18 @@
                 unread: true,
                 priority: 'medium'
             };
-            
+
             alerts.unshift(newAlert);
             displayedAlerts.unshift(newAlert);
-            
+
             // Update UI
             renderAlerts();
             updateStats();
             updateUnreadCount();
-            
+
             // Show notification
             showNotification('New alert received', 'info');
-            
+
             // Play sound if enabled
             if (document.getElementById('soundToggle')?.checked) {
                 playAlertSound();
@@ -1719,10 +1797,10 @@
             if (existingNotification) {
                 existingNotification.remove();
             }
-            
+
             const notification = document.createElement('div');
             notification.className = `notification ${type}`;
-            
+
             notification.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
@@ -1732,9 +1810,9 @@
                     <i class="fas fa-times"></i>
                 </button>
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             // Auto remove after 5 seconds
             setTimeout(() => {
                 if (notification.parentNode) {
@@ -1761,14 +1839,14 @@
         }
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             initAlerts();
-            
+
             // Request notification permission
             if ('Notification' in window && Notification.permission === 'default') {
                 Notification.requestPermission();
             }
-            
+
             // Add pulse animation
             const style = document.createElement('style');
             style.textContent = `
@@ -1780,10 +1858,7 @@
             `;
             document.head.appendChild(style);
         });
-        fetch("http://127.0.0.1:5000/requests")
-.then(res => res.json())
-.then(data => console.log(data));
-
     </script>
 </body>
+
 </html>

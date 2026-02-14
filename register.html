@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,8 @@
             --light-gray: #e9ecef;
             --dark-gray: #495057;
             --white: #ffffff;
-            --shadow: 0 8px 30px rgba(0,0,0,0.08);
-            --shadow-lg: 0 15px 50px rgba(0,0,0,0.12);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.12);
             --radius: 12px;
             --radius-sm: 8px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -188,7 +189,7 @@
         .auth-tab.active {
             background: var(--white);
             color: var(--primary);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         /* Forms */
@@ -202,8 +203,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .form-group {
@@ -442,11 +450,11 @@
                 grid-template-columns: 1fr;
                 max-width: 600px;
             }
-            
+
             .auth-branding {
                 display: none;
             }
-            
+
             .back-btn {
                 top: 20px;
                 left: 20px;
@@ -459,15 +467,15 @@
             .auth-forms {
                 padding: 30px 20px;
             }
-            
+
             .form-row {
                 grid-template-columns: 1fr;
             }
-            
+
             .social-login {
                 grid-template-columns: 1fr;
             }
-            
+
             .role-selection {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -478,14 +486,16 @@
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255,255,255,.3);
+            border: 3px solid rgba(255, 255, 255, .3);
             border-radius: 50%;
             border-top-color: var(--white);
             animation: spin 1s ease-in-out infinite;
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Password Strength */
@@ -504,11 +514,20 @@
             border-radius: 2px;
         }
 
-        .strength-weak { background: #ff4757; }
-        .strength-medium { background: #ffa502; }
-        .strength-strong { background: #2ed573; }
+        .strength-weak {
+            background: #ff4757;
+        }
+
+        .strength-medium {
+            background: #ffa502;
+        }
+
+        .strength-strong {
+            background: #2ed573;
+        }
     </style>
 </head>
+
 <body>
     <div class="auth-container">
         <div class="auth-wrapper">
@@ -525,8 +544,9 @@
                         <div class="logo-text">LifeStream</div>
                     </div>
                     <h1>Join Our Life-Saving Community</h1>
-                    <p>Register today to become a part of our network of heroes. Every registration brings hope to someone in need.</p>
-                    
+                    <p>Register today to become a part of our network of heroes. Every registration brings hope to
+                        someone in need.</p>
+
                     <ul class="features-list">
                         <li><i class="fas fa-check-circle"></i> Connect with hospitals & blood banks</li>
                         <li><i class="fas fa-check-circle"></i> Get emergency alerts in your area</li>
@@ -653,7 +673,8 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="password">Password *</label>
-                            <input type="password" id="password" class="form-control" oninput="checkPasswordStrength(this.value)" required>
+                            <input type="password" id="password" class="form-control"
+                                oninput="checkPasswordStrength(this.value)" required>
                             <div class="password-strength">
                                 <div class="strength-bar" id="strengthBar"></div>
                             </div>
@@ -674,7 +695,8 @@
                     <div class="checkbox-group">
                         <input type="checkbox" id="consent" required>
                         <label for="consent">
-                            I consent to share my information with verified hospitals and blood banks for emergency situations *
+                            I consent to share my information with verified hospitals and blood banks for emergency
+                            situations *
                         </label>
                     </div>
 
@@ -857,7 +879,8 @@
                     </button>
 
                     <div style="text-align: center; margin-top: 20px;">
-                        <a href="#" onclick="showForgotPassword()" style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                        <a href="#" onclick="showForgotPassword()"
+                            style="color: var(--primary); text-decoration: none; font-size: 14px;">
                             Forgot your password?
                         </a>
                     </div>
@@ -886,21 +909,21 @@
             document.querySelectorAll('.auth-form').forEach(form => {
                 form.classList.remove('active');
             });
-            
+
             // Remove active class from all tabs
             document.querySelectorAll('.auth-tab').forEach(tab => {
                 tab.classList.remove('active');
             });
-            
+
             // Show selected form
             document.getElementById(tabName === 'recipient' ? 'donorForm' : tabName + 'Form').classList.add('active');
-            
+
             // Activate selected tab
             event.target.classList.add('active');
-            
+
             // Update form for recipient
             if (tabName === 'recipient') {
-                document.querySelector('#donorForm .btn-primary').innerHTML = 
+                document.querySelector('#donorForm .btn-primary').innerHTML =
                     '<i class="fas fa-user-plus"></i> Register as Recipient';
             }
         }
@@ -927,135 +950,181 @@
         function checkPasswordStrength(password) {
             const strengthBar = document.getElementById('strengthBar');
             let strength = 0;
-            
+
             if (password.length >= 8) strength++;
             if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
             if (password.match(/\d/)) strength++;
             if (password.match(/[^a-zA-Z\d]/)) strength++;
-            
+
             let width = strength * 25;
             let className = 'strength-weak';
-            
+
             if (strength >= 3) className = 'strength-medium';
             if (strength >= 4) className = 'strength-strong';
-            
+
             strengthBar.style.width = width + '%';
             strengthBar.className = `strength-bar ${className}`;
         }
 
         // Donor form submission
-        document.getElementById('donorForm').addEventListener('submit', async function(e) {
+        document.getElementById('donorForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            
+
             const submitBtn = document.getElementById('donorSubmitBtn');
             const originalText = submitBtn.innerHTML;
-            
+
             // Validate passwords match
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
-            
+
             if (password !== confirmPassword) {
                 showNotification('Passwords do not match!', 'error');
                 return;
             }
-            
+
             // Age validation
             const dob = new Date(document.getElementById('dob').value);
             const today = new Date();
             const age = today.getFullYear() - dob.getFullYear();
-            
+
             if (age < 18) {
                 showNotification('You must be at least 18 years old to register.', 'error');
                 return;
             }
-            
+
             // Show loading
             submitBtn.innerHTML = '<div class="loading"></div> Processing...';
             submitBtn.disabled = true;
-            
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            
-            // Show success
-            showNotification('Registration successful! Welcome to LifeStream.', 'success');
-            
-            // Reset form and switch to login
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-            
-            // In a real app, you would redirect or show success message
-            setTimeout(() => {
-                switchTab('donor');
-                // Reset form
-                this.reset();
-                document.getElementById('strengthBar').style.width = '0%';
-            }, 1500);
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: document.getElementById('firstName').value + " " + document.getElementById('lastName').value,
+                        email: document.getElementById('email').value,
+                        password: password,
+                        phone: document.getElementById('phone').value,
+                        blood_group: document.getElementById('bloodGroup').value,
+                        city: document.getElementById('city').value,
+                        role: "donor"
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Registration successful! Welcome to LifeStream.', 'success');
+                    setTimeout(() => {
+                        this.reset();
+                        document.getElementById('strengthBar').style.width = '0%';
+                        // Optionally redirect or switch tab
+                    }, 1500);
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Could not connect to the server. Please ensure the backend is running.', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
         });
 
         // Hospital form submission
-        document.getElementById('hospitalForm').addEventListener('submit', async function(e) {
+        document.getElementById('hospitalForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            
+
             const submitBtn = document.getElementById('hospitalSubmitBtn');
             const originalText = submitBtn.innerHTML;
-            
+
             // Validate passwords
             const password = document.getElementById('hospitalPassword').value;
             const confirmPassword = document.getElementById('hospitalConfirmPassword').value;
-            
+
             if (password !== confirmPassword) {
                 showNotification('Passwords do not match!', 'error');
                 return;
             }
-            
+
             // Show loading
             submitBtn.innerHTML = '<div class="loading"></div> Processing...';
             submitBtn.disabled = true;
-            
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            
-            // Show success
-            const hospitalName = document.getElementById('hospitalName').value;
-            showNotification(`${hospitalName} registered successfully! Our team will contact you for verification.`, 'success');
-            
-            // Reset
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-            
-            setTimeout(() => {
-                this.reset();
-            }, 2000);
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: document.getElementById('hospitalName').value,
+                        email: document.getElementById('hospitalEmail').value,
+                        password: password,
+                        role: document.getElementById('hospitalType').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification(`${document.getElementById('hospitalName').value} registered successfully!`, 'success');
+                    setTimeout(() => {
+                        this.reset();
+                    }, 2000);
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Could not connect to the server.', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
         });
 
         // Login form submission
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
-            
+
             submitBtn.innerHTML = '<div class="loading"></div> Signing in...';
             submitBtn.disabled = true;
-            
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
-            // Redirect based on role
-            const role = document.getElementById('loginRole').value;
-            let redirectUrl = 'index.html';
-            
-            if (role === 'admin') {
-                redirectUrl = 'admin.html';
-            } else if (role === 'hospital' || role === 'bloodbank') {
-                redirectUrl = 'blood-bank.html';
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value,
+                        password: document.getElementById('loginPassword').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Login successful! Redirecting...', 'success');
+
+                    let redirectUrl = 'index.html';
+                    if (data.role === 'admin') {
+                        redirectUrl = 'admin.html';
+                    } else if (data.role === 'hospital' || data.role === 'bloodbank') {
+                        redirectUrl = 'blood-bank.html';
+                    }
+
+                    setTimeout(() => {
+                        window.location.href = redirectUrl;
+                    }, 1000);
+                } else {
+                    showNotification(data.message || 'Invalid credentials', 'error');
+                }
+            } catch (error) {
+                showNotification('Could not connect to the server.', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
             }
-            
-            showNotification('Login successful! Redirecting...', 'success');
-            
-            setTimeout(() => {
-                window.location.href = redirectUrl;
-            }, 1000);
         });
 
         // Social login
@@ -1078,24 +1147,24 @@
             if (existingNotification) {
                 existingNotification.remove();
             }
-            
+
             const notification = document.createElement('div');
             notification.className = `notification notification-${type}`;
-            
+
             const icons = {
                 success: 'check-circle',
                 error: 'exclamation-circle',
                 info: 'info-circle',
                 warning: 'exclamation-triangle'
             };
-            
+
             const colors = {
                 success: '#00b894',
                 error: '#ff4757',
                 info: '#2d3436',
                 warning: '#ffa502'
             };
-            
+
             notification.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <i class="fas fa-${icons[type]}" style="color: ${colors[type]}; font-size: 20px;"></i>
@@ -1105,7 +1174,7 @@
                     <i class="fas fa-times"></i>
                 </button>
             `;
-            
+
             notification.style.cssText = `
                 position: fixed;
                 top: 30px;
@@ -1125,9 +1194,9 @@
                 border-left: 4px solid ${colors[type]};
                 font-weight: 500;
             `;
-            
+
             document.body.appendChild(notification);
-            
+
             // Auto remove after 5 seconds
             setTimeout(() => {
                 if (notification.parentNode) {
@@ -1147,33 +1216,24 @@
         document.head.appendChild(style);
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Set max date for DOB (must be 18+)
             const today = new Date();
             const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
-            document.getElementById('dob').max = maxDate.toISOString().split('T')[0];
-            
-            // Set min date for DOB (reasonable age)
-            const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
-            document.getElementById('dob').min = minDate.toISOString().split('T')[0];
-            
+            const dobEl = document.getElementById('dob');
+            if (dobEl) {
+                dobEl.max = maxDate.toISOString().split('T')[0];
+                const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
+                dobEl.min = minDate.toISOString().split('T')[0];
+            }
+
             // Pre-select first role cards
             document.querySelectorAll('.role-card')[0].classList.add('selected');
-            document.querySelectorAll('#hospitalForm .role-card')[0].classList.add('selected');
+            const hospCard = document.querySelectorAll('#hospitalForm .role-card')[0];
+            if (hospCard) hospCard.classList.add('selected');
         });
-        fetch("http://127.0.0.1:5000/register", {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({
-    name: firstName.value + " " + lastName.value,
-    email: email.value,
-    password: password.value,
-    role: "donor"
-  })
-})
-.then(res => res.json())
-.then(data => alert(data.message));
 
     </script>
 </body>
+
 </html>
